@@ -1,0 +1,227 @@
+/* ---------- base layout (same for every style) ---------- */
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+a { cursor: pointer; }
+.page {
+  --bg: #fffbf2; --ink: #1c1917; --muted: #78716c; --accent: #f59e0b; --card: #fff; --line: #ece6da;
+  --head: "IBM Plex Sans Thai", sans-serif; --body: "IBM Plex Sans Thai Looped", sans-serif;
+  position: relative; overflow: hidden; width: 100%; min-height: 100vh;
+  background: var(--bg); color: var(--ink); font-family: var(--body);
+  padding: 0 72px 56px;
+}
+.deco { position: absolute; inset: 0; pointer-events: none; z-index: 0; }
+.page > *:not(.deco) { position: relative; z-index: 1; }
+.row { display: flex; gap: 14px; align-items: center; }
+
+.topnav { height: 88px; display: flex; align-items: center; gap: 40px; }
+.topnav nav { display: flex; gap: 30px; margin-left: auto; font-weight: 500; }
+.logo { display: flex; align-items: center; gap: 10px; font: 700 24px var(--head); }
+.logo i { width: 34px; height: 34px; border-radius: 50%; background: radial-gradient(circle at 50% 55%, #f59e0b 0 38%, #fff 40%); }
+
+.hero { display: grid; grid-template-columns: 1.1fr 1fr; gap: 48px; align-items: center; padding: 56px 0 64px; }
+.kicker { display: inline-block; font-weight: 600; font-size: 16px; margin-bottom: 14px; }
+.hero h1 { font: 700 72px/1.12 var(--head); margin: 0 0 18px; }
+.hero p { font-size: 20px; line-height: 1.6; margin: 0 0 28px; max-width: 30em; color: var(--muted); }
+.hero-img { height: 460px; display: grid; place-items: center; }
+.plate { display: flex; align-items: center; justify-content: center; }
+.plate .egg + .egg { margin-left: -12%; margin-top: 30%; }
+
+.btn { font: 600 16px var(--body); border: 0; cursor: pointer; padding: 11px 22px; background: var(--ink); color: #fff; border-radius: 999px; }
+.btn.big { font-size: 19px; padding: 17px 32px; }
+.btn.ghost { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); }
+
+.menu { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.card { display: flex; align-items: center; gap: 18px; padding: 22px; background: var(--card); border-radius: 16px; }
+.thumb { width: 96px; height: 96px; border-radius: 12px; display: grid; place-items: center; background: #fde68a; flex: none; }
+.info { flex: 1; }
+.name { font-weight: 700; font-size: 19px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.tag { font-size: 13px; font-weight: 600; padding: 2px 9px; border-radius: 999px; background: var(--accent); color: #fff; }
+.price { margin-top: 6px; font-size: 17px; color: var(--muted); }
+.btn.add { width: 46px; height: 46px; padding: 0; font-size: 26px; line-height: 1; }
+
+.egg { position: relative; background: #fff; border-radius: 52% 48% 46% 54% / 56% 50% 50% 44%; display: grid; place-items: center; flex: none; box-shadow: 0 6px 18px rgba(120, 80, 0, .14); }
+.egg i { border-radius: 50%; background: radial-gradient(circle at 38% 34%, #fff6c2 0 12%, #fbbf24 30%, #f59e0b 70%, #d97706); }
+
+@media (max-width: 600px) {
+  .page { padding: 0 22px 32px; }
+  .topnav { height: 70px; }
+  .topnav nav { display: none; }
+  .topnav .btn { margin-left: auto; }
+  .hero { grid-template-columns: 1fr; gap: 8px; padding: 18px 0 26px; }
+  .hero h1 { font-size: 44px; }
+  .hero p { font-size: 17px; }
+  .hero-img { height: 220px; order: -1; }
+  .hero-img .egg:first-child { width: 170px !important; height: 146px !important; }
+  .hero-img .egg:last-child { width: 100px !important; height: 86px !important; }
+  .btn.big { font-size: 17px; padding: 14px 22px; }
+  .menu { grid-template-columns: 1fr; gap: 14px; }
+  .masthead { display: none !important; }
+}
+
+/* ---------- 0. "slop": what "make it pretty and modern" usually gets you ---------- */
+.s-slop { --bg: #0f0b1f; --ink: #fff; --muted: #c4b5fd; --accent: #8b5cf6; --card: rgba(255,255,255,.06); --head: "Inter", "IBM Plex Sans Thai", sans-serif; }
+.s-slop .blob { position: absolute; border-radius: 50%; filter: blur(90px); opacity: .55; }
+.s-slop .b1 { width: 620px; height: 620px; background: #7c3aed; left: -160px; top: -200px; }
+.s-slop .b2 { width: 520px; height: 520px; background: #db2777; right: -120px; top: 120px; }
+.s-slop .b3 { display: none; }
+.s-slop h1 { background: linear-gradient(90deg, #a78bfa, #f472b6); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.s-slop .btn { background: linear-gradient(90deg, #7c3aed, #db2777); border-radius: 14px; }
+.s-slop .btn.ghost { background: transparent; box-shadow: inset 0 0 0 1px rgba(255,255,255,.3); color: #fff; }
+.s-slop .card { border: 1px solid rgba(255,255,255,.1); border-radius: 20px; }
+.s-slop .thumb { background: rgba(139,92,246,.25); border-radius: 16px; }
+.s-slop .kicker { padding: 6px 14px; border-radius: 999px; background: rgba(139,92,246,.2); color: #ddd6fe; }
+
+/* ---------- 1. Flat design: solid colours, no shadow, no texture ---------- */
+.s-flat { --bg: #fff; --ink: #1f2937; --muted: #4b5563; --accent: #ef4444; --card: #f3f4f6; }
+.s-flat .egg { box-shadow: none; }
+.s-flat .egg i { background: #f59e0b; }
+.s-flat .hero-img { background: #3b82f6; border-radius: 0; }
+.s-flat .thumb { background: #fbbf24; border-radius: 0; }
+.s-flat .card { border-radius: 0; }
+.s-flat .btn { background: #ef4444; border-radius: 4px; }
+.s-flat .btn.ghost { background: transparent; color: #1f2937; box-shadow: inset 0 0 0 2px #1f2937; }
+.s-flat .btn.add { background: #10b981; }
+.s-flat .kicker { color: #3b82f6; }
+
+/* ---------- 2. Skeuomorphism: mimic real materials (wood, paper, glossy buttons) ---------- */
+.s-skeuo {
+  --bg: #6b4423; --ink: #3b2412; --muted: #5a3a1e; --accent: #b91c1c; --card: #f6ecd6; --head: "Noto Serif Thai", serif;
+  background:
+    repeating-linear-gradient(92deg, rgba(0,0,0,.07) 0 3px, transparent 3px 22px),
+    repeating-linear-gradient(88deg, rgba(255,255,255,.04) 0 2px, transparent 2px 37px),
+    linear-gradient(180deg, #8a5a2e, #5c3a1c);
+}
+.s-skeuo .topnav { margin: 0 -72px; padding: 0 72px; background: linear-gradient(#3a3a3a, #1d1d1d); color: #eee; box-shadow: 0 3px 8px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.15); }
+.s-skeuo .hero { margin-top: 32px; padding: 36px 44px; background: linear-gradient(#fbf4e3, #efe2c4); border-radius: 6px; box-shadow: 0 14px 30px rgba(0,0,0,.45), inset 0 0 0 1px rgba(255,255,255,.6); outline: 2px dashed rgba(120,80,40,.35); outline-offset: -12px; }
+.s-skeuo h1 { color: #3b2412; text-shadow: 0 1px 0 #fff; }
+.s-skeuo .hero-img .plate { width: 360px; height: 360px; border-radius: 50%; background: radial-gradient(circle at 50% 45%, #fff 0 52%, #eceff3 60%, #cfd5dc 70%, #fafafa 72%, #d9dde2 100%); box-shadow: 0 18px 30px rgba(0,0,0,.35); }
+.s-skeuo .btn { background: linear-gradient(#e5484d, #a3191f); border-radius: 10px; color: #fff; text-shadow: 0 -1px 0 rgba(0,0,0,.4); box-shadow: inset 0 1px 0 rgba(255,255,255,.45), 0 2px 0 #6e0f12, 0 5px 10px rgba(0,0,0,.35); }
+.s-skeuo .btn.ghost { background: linear-gradient(#fdfdfd, #d9d4c8); color: #3b2412; text-shadow: 0 1px 0 #fff; box-shadow: inset 0 1px 0 #fff, 0 2px 0 #9d927b, 0 5px 10px rgba(0,0,0,.3); }
+.s-skeuo .topnav .btn { background: linear-gradient(#5a5a5a, #2a2a2a); }
+.s-skeuo .card { background: linear-gradient(#fbf4e3, #ecdcb8); border-radius: 6px; box-shadow: 0 8px 18px rgba(0,0,0,.4), inset 0 1px 0 #fff; }
+.s-skeuo .thumb { border-radius: 50%; background: radial-gradient(circle, #fff 0 55%, #d9dde2 70%, #fafafa 74%, #c9ced4); box-shadow: 0 4px 8px rgba(0,0,0,.25); }
+.s-skeuo .tag { background: linear-gradient(#e5484d, #a3191f); }
+.s-skeuo .kicker { color: #8a5a2e; font-style: italic; }
+
+/* ---------- 3. Neumorphism (soft UI): same-colour surface, light + dark shadow ---------- */
+.s-neumorph { --bg: #e3e6ec; --ink: #3d4451; --muted: #6b7280; --accent: #e3e6ec; --card: #e3e6ec; --soft: 9px 9px 18px #bfc3cc, -9px -9px 18px #ffffff; --soft-in: inset 6px 6px 12px #bfc3cc, inset -6px -6px 12px #ffffff; }
+.s-neumorph .card, .s-neumorph .hero-img { box-shadow: var(--soft); border-radius: 28px; }
+.s-neumorph .hero-img { border-radius: 40px; }
+.s-neumorph .thumb { background: var(--bg); box-shadow: var(--soft-in); border-radius: 50%; }
+.s-neumorph .btn { background: var(--bg); color: #3d4451; box-shadow: var(--soft); border-radius: 18px; }
+.s-neumorph .btn.ghost { box-shadow: var(--soft-in); }
+.s-neumorph .egg { box-shadow: 6px 6px 12px #bfc3cc, -6px -6px 12px #fff; }
+.s-neumorph .tag { background: var(--bg); color: #6b7280; box-shadow: var(--soft-in); }
+.s-neumorph .logo i { box-shadow: var(--soft); }
+
+/* ---------- 4. Glassmorphism: frosted translucent panels over a colourful background ---------- */
+.s-glass { --bg: linear-gradient(135deg, #ff9a5a, #ff5e8a 45%, #5b6cff); --ink: #fff; --muted: rgba(255,255,255,.85); --accent: rgba(255,255,255,.3); --card: rgba(255,255,255,.16); background: var(--bg); }
+.s-glass .blob { position: absolute; border-radius: 50%; }
+.s-glass .b1 { width: 380px; height: 380px; background: #ffd166; left: 54%; top: 90px; }
+.s-glass .b2 { width: 240px; height: 240px; background: #06d6a0; left: 50%; top: 540px; }
+.s-glass .b3 { width: 200px; height: 200px; background: #3a0ca3; right: 4%; top: 520px; }
+.s-glass .hero-img, .s-glass .card, .s-glass .topnav { background: rgba(255,255,255,.16); backdrop-filter: blur(22px) saturate(140%); -webkit-backdrop-filter: blur(22px) saturate(140%); border: 1px solid rgba(255,255,255,.45); box-shadow: 0 10px 40px rgba(0,0,0,.15); }
+.s-glass .topnav { margin: 18px -24px 0; padding: 0 24px; border-radius: 22px; height: 74px; }
+.s-glass .hero-img { border-radius: 32px; }
+.s-glass .card { border-radius: 22px; }
+.s-glass .thumb { background: rgba(255,255,255,.25); border-radius: 16px; }
+.s-glass .btn { background: #fff; color: #e0466f; }
+.s-glass .btn.ghost { background: rgba(255,255,255,.12); color: #fff; box-shadow: inset 0 0 0 1px rgba(255,255,255,.6); }
+.s-glass .tag { background: rgba(255,255,255,.3); }
+
+/* ---------- 5. Neubrutalism: thick black borders, hard offset shadows, loud flat colours ---------- */
+.s-brutal { --bg: #fff4d6; --ink: #000; --muted: #222; --accent: #ff4d4d; --card: #fff; --head: "Anuphan", sans-serif; --hard: 6px 6px 0 #000; }
+.s-brutal h1 { font-weight: 800; }
+.s-brutal h1, .s-brutal .hero p { color: #000; }
+.s-brutal .topnav { border-bottom: 3px solid #000; margin: 0 -72px; padding: 0 72px; background: #ffd23f; }
+.s-brutal .hero-img { background: #7df9c4; border: 3px solid #000; box-shadow: 10px 10px 0 #000; border-radius: 0; }
+.s-brutal .egg { box-shadow: none; border: 3px solid #000; }
+.s-brutal .egg i { border: 3px solid #000; background: #ffb800; }
+.s-brutal .card { border: 3px solid #000; box-shadow: var(--hard); border-radius: 0; }
+.s-brutal .card:nth-child(2) { background: #a5b4fc; }
+.s-brutal .card:nth-child(3) { background: #ff9fd2; }
+.s-brutal .thumb { background: #fff; border: 3px solid #000; border-radius: 0; }
+.s-brutal .btn { background: #ff4d4d; color: #000; border: 3px solid #000; box-shadow: 4px 4px 0 #000; border-radius: 0; font-weight: 700; }
+.s-brutal .btn.ghost { background: #fff; box-shadow: 4px 4px 0 #000; }
+.s-brutal .tag { background: #000; color: #ffd23f; border-radius: 0; }
+.s-brutal .kicker { background: #000; color: #fff; padding: 4px 12px; transform: rotate(-2deg); }
+
+/* ---------- 6. Claymorphism: puffy pastel shapes, big radius, outer + inner shadows ---------- */
+.s-clay { --bg: #f3ecff; --ink: #3a2e5c; --muted: #6d5f94; --accent: #ff8fab; --card: #fff; --head: "Mali", sans-serif; --clay: 14px 18px 30px rgba(110, 80, 180, .28), inset -8px -10px 16px rgba(110, 80, 180, .18), inset 8px 10px 16px rgba(255, 255, 255, .9); }
+.s-clay .hero-img { background: #ffd6e0; border-radius: 60px; box-shadow: var(--clay); }
+.s-clay .card { border-radius: 36px; box-shadow: var(--clay); }
+.s-clay .card:nth-child(1) { background: #fff3c4; }
+.s-clay .card:nth-child(2) { background: #c9f2e3; }
+.s-clay .card:nth-child(3) { background: #d7e3ff; }
+.s-clay .thumb { background: #fff; border-radius: 28px; box-shadow: var(--clay); }
+.s-clay .btn { background: #8b6cf6; border-radius: 24px; box-shadow: 8px 10px 20px rgba(110, 80, 180, .35), inset -5px -6px 10px rgba(40, 10, 120, .3), inset 5px 6px 10px rgba(255, 255, 255, .45); }
+.s-clay .btn.ghost { background: #fff; color: #3a2e5c; box-shadow: var(--clay); }
+.s-clay .egg { box-shadow: 8px 10px 18px rgba(110, 80, 180, .25), inset -6px -8px 12px rgba(110, 80, 180, .12); }
+.s-clay .tag { background: #ff8fab; }
+
+/* ---------- 7. Swiss style (International Typographic Style): grid, big sans, white space, one red ---------- */
+.s-swiss { --bg: #fff; --ink: #000; --muted: #000; --accent: #e30613; --card: #fff; --head: "Archivo", "IBM Plex Sans Thai", sans-serif; padding: 0 72px 56px;
+  background: repeating-linear-gradient(90deg, transparent 0 calc(100% / 12 - 1px), rgba(227, 6, 19, .07) calc(100% / 12 - 1px) calc(100% / 12)); }
+.s-swiss .topnav { border-bottom: 2px solid #000; }
+.s-swiss .logo i { border-radius: 0; background: #e30613; }
+.s-swiss .hero { grid-template-columns: 7fr 5fr; align-items: end; }
+.s-swiss h1 { font-size: 96px; line-height: 1; font-weight: 700; letter-spacing: -.02em; }
+.s-swiss .kicker { color: #e30613; font-size: 18px; }
+.s-swiss .hero-img { background: #e30613; border-radius: 0; }
+.s-swiss .egg { box-shadow: none; border-radius: 50%; }
+.s-swiss .btn { border-radius: 0; background: #000; }
+.s-swiss .btn.ghost { background: transparent; color: #000; }
+.s-swiss .menu { border-top: 2px solid #000; padding-top: 18px; gap: 0; }
+.s-swiss .card { border-radius: 0; padding: 0 18px 0 0; border-right: 1px solid #000; }
+.s-swiss .card:last-child { border-right: 0; }
+.s-swiss .thumb { border-radius: 0; background: #f2f2f2; }
+.s-swiss .egg i { background: #e30613; }
+.s-swiss .hero-img .egg i { background: #e30613; }
+.s-swiss .tag { background: #e30613; border-radius: 0; }
+
+/* ---------- 8. Editorial / magazine: serif headline, rules, columns, drop cap ---------- */
+.s-editorial { --bg: #f6f1e7; --ink: #161310; --muted: #3c352c; --accent: #9b2c1f; --card: transparent; --head: "Noto Serif Thai", "Playfair Display", serif; --body: "Noto Serif Thai", serif; }
+.s-editorial .masthead { display: flex; justify-content: space-between; border-bottom: 1px solid #161310; padding: 12px 0 8px; font-size: 14px; letter-spacing: .08em; text-transform: uppercase; }
+.s-editorial .topnav { border-bottom: 3px double #161310; justify-content: center; }
+.s-editorial .logo { font-size: 34px; font-weight: 800; }
+.s-editorial .logo i { display: none; }
+.s-editorial h1 { font-size: 80px; font-weight: 800; line-height: 1.08; }
+.s-editorial .kicker { font-style: italic; color: #9b2c1f; font-size: 18px; border-bottom: 1px solid #9b2c1f; }
+.s-editorial .hero p { font-size: 21px; color: #2b2520; }
+.s-editorial .hero-img { background: #e8dcc6; border-radius: 0; filter: sepia(.25); outline: 1px solid #161310; outline-offset: 10px; }
+.s-editorial .btn { border-radius: 0; background: #161310; font-family: var(--body); }
+.s-editorial .btn.ghost { background: transparent; color: #161310; }
+.s-editorial .menu { border-top: 1px solid #161310; padding-top: 18px; }
+.s-editorial .card { border-radius: 0; padding: 0; border-left: 1px solid #161310; padding-left: 18px; }
+.s-editorial .card:first-child { border-left: 0; padding-left: 0; }
+.s-editorial .thumb { border-radius: 0; background: #e8dcc6; }
+.s-editorial .tag { background: none; color: #9b2c1f; font-style: italic; padding: 0; }
+.s-editorial .topnav nav { margin-left: 0; }
+.s-editorial .topnav .btn { position: absolute; right: 0; }
+
+/* ---------- 9. Y2K: chrome, bubbly, glossy, sparkles, pink/blue/silver ---------- */
+.s-y2k { --bg: #dff3ff; --ink: #1a1446; --muted: #3d3480; --accent: #ff4fd8; --card: #fff; --head: "Mitr", sans-serif;
+  background: radial-gradient(circle at 20% 10%, #fff 0 10%, transparent 40%), linear-gradient(160deg, #c8ecff, #f3d1ff 55%, #b5f5ff); }
+.s-y2k .spark { position: absolute; clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%); background: linear-gradient(135deg, #fff, #a5e8ff 50%, #ff9cf0); filter: drop-shadow(0 0 6px #fff); }
+.s-y2k h1 { font-weight: 600; background: linear-gradient(180deg, #1a1446 0%, #4b5a9c 40%, #e9eeff 52%, #4b5a9c 64%, #1a1446 100%); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(3px 3px 0 #ff4fd8); }
+.s-y2k .hero-img { border-radius: 50% 50% 44% 56% / 60% 50% 50% 40%; background: radial-gradient(circle at 30% 25%, #ffffff 0 12%, #9fe7ff 30%, #5b8cff 70%, #3a2fbf); box-shadow: inset -20px -30px 50px rgba(30, 10, 120, .4), 0 20px 40px rgba(91, 140, 255, .4); }
+.s-y2k .btn { border-radius: 999px; background: linear-gradient(180deg, #ffb3f2 0%, #ff4fd8 50%, #d1149e 51%, #ff7de6 100%); box-shadow: inset 0 2px 0 rgba(255,255,255,.7), 0 4px 12px rgba(255, 79, 216, .45); border: 1px solid #9c0f78; }
+.s-y2k .btn.ghost { background: linear-gradient(180deg, #ffffff 0%, #dfe6f5 50%, #b9c4de 51%, #eef2fb 100%); color: #1a1446; border-color: #6b77a3; }
+.s-y2k .card { border-radius: 26px; background: linear-gradient(180deg, rgba(255,255,255,.95), rgba(220, 235, 255, .9)); border: 2px solid #fff; box-shadow: 0 0 0 2px #9aa7c7, 0 10px 24px rgba(91, 140, 255, .3); }
+.s-y2k .thumb { border-radius: 50%; background: radial-gradient(circle at 30% 25%, #fff 0 15%, #ffc4f4 40%, #ff7de6); }
+.s-y2k .tag { background: linear-gradient(#7df9ff, #2bb8ff); color: #1a1446; }
+.s-y2k .kicker { color: #ff4fd8; }
+
+/* ---------- 10. Aurora / mesh gradient: dark base, soft blurred colour fields, clean type ---------- */
+.s-aurora { --bg: #05060f; --ink: #f8fafc; --muted: #a5b4cb; --accent: #34d399; --card: rgba(255,255,255,.04); }
+.s-aurora .blob { position: absolute; border-radius: 50%; filter: blur(110px); opacity: .7; }
+.s-aurora .b1 { width: 720px; height: 420px; background: #10b981; left: 30%; top: -180px; }
+.s-aurora .b2 { width: 560px; height: 380px; background: #0ea5e9; left: -100px; top: 260px; }
+.s-aurora .b3 { width: 520px; height: 360px; background: #f97316; right: -80px; top: 380px; opacity: .45; }
+.s-aurora .hero-img { background: rgba(255,255,255,.03); border: 1px solid rgba(255,255,255,.08); border-radius: 24px; }
+.s-aurora .card { border: 1px solid rgba(255,255,255,.08); border-radius: 18px; }
+.s-aurora .thumb { background: rgba(255,255,255,.06); }
+.s-aurora .btn { background: #f8fafc; color: #05060f; }
+.s-aurora .btn.ghost { background: transparent; color: #f8fafc; box-shadow: inset 0 0 0 1px rgba(255,255,255,.3); }
+.s-aurora .tag { background: #34d399; color: #05060f; }
+.s-aurora .kicker { color: #6ee7b7; }
