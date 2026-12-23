@@ -108,12 +108,12 @@ export function App() {
             <br />
             ไข่แดงเยิ้ม
           </h1>
-          <p>ข้าวไข่ดาว โจ๊ก ขนมปังไข่กระทะ ทำสดทุกจาน ส่งถึงออฟฟิศก่อน 9 โมง</p>
+          <p data-ui="intro">ข้าวไข่ดาว โจ๊ก ขนมปังไข่กระทะ ทำสดทุกจาน ส่งถึงออฟฟิศก่อน 9 โมง</p>
           <div className="row">
             <button data-ui="cta" className="btn big">
               สั่งอาหารเช้า
             </button>
-            <button className="btn ghost big">ดูเมนู</button>
+            <button data-ui="ghost" className="btn ghost big">ดูเมนู</button>
           </div>
         </div>
         <div data-ui="hero-image" className="hero-img">
@@ -131,13 +131,13 @@ export function App() {
               <Egg size={84} tilt={i * 20 - 10} />
             </div>
             <div className="info">
-              <div className="name">
+              <div className="name" data-ui={`name-${i + 1}`}>
                 {m.n}
                 {m.t && <span className="tag">{m.t}</span>}
               </div>
-              <div className="price">{m.p} บาท</div>
+              <div className="price" data-ui={`price-${i + 1}`}>{m.p} บาท</div>
             </div>
-            <button className="btn add" aria-label="เพิ่ม">
+            <button className="btn add" aria-label="เพิ่ม" data-ui={`add-${i + 1}`}>
               +
             </button>
           </article>
