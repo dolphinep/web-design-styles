@@ -23,8 +23,19 @@ export const STYLES = [
 ] as const;
 type Style = (typeof STYLES)[number];
 
-const q = new URLSearchParams(location.search).get("s") as Style | null;
+const params = new URLSearchParams(location.search);
+const q = params.get("s") as Style | null;
 const S: Style = q && (STYLES as readonly string[]).includes(q) ? q : "flat";
+
+/**
+ * ?fix=0..8 — the design-terms companion ("ศัพท์ดีไซน์ 8 คำ ไว้สั่ง AI"): the same page starts broken in eight ways and
+ * each step fixes exactly one term, in this order. fix=0 = everything broken, fix=8 = everything fixed.
+ * Each unfixed term adds a `bad-<term>` class to the page; the fixed look is plain `.s-fix` (see style.css).
+ */
+export const TERMS = ["contrast", "hierarchy", "whitespace", "proximity", "alignment", "line", "consistency", "color"] as const;
+const fixParam = params.get("fix");
+const FIX = fixParam === null ? null : Math.max(0, Math.min(TERMS.length, Number(fixParam) || 0));
+const pageClass = FIX === null ? `s-${S}` : ["s-fix", ...TERMS.slice(FIX).map((t) => `bad-${t}`)].join(" ");
 
 const MENU = [
   { n: "ข้าวไข่ดาวกุนเชียง", p: 55, t: "ขายดี" },
@@ -72,7 +83,7 @@ function Deco() {
 
 export function App() {
   return (
-    <div className={`page s-${S}`} data-style={S}>
+    <div className={`page ${pageClass}`} data-style={FIX === null ? S : `fix-${FIX}`}>
       <Deco />
       <header data-ui="header" className="topnav">
         <div className="logo">
@@ -132,6 +143,17 @@ export function App() {
           </article>
         ))}
       </section>
+
+      {FIX !== null && (
+        <section data-ui="story" className="story">
+          <h2>เรื่องของร้าน</h2>
+          <p data-ui="story-text">
+            บ้านไข่ดาวเริ่มจากรถเข็นหน้าปากซอยเมื่อสิบปีก่อน ทุกวันนี้เรายังทอดไข่ในกระทะเหล็กใบเดิม ใช้ไข่สดจากฟาร์มเล็กๆ
+            ที่นครปฐม ทอดทีละฟองให้ขอบกรอบ ไข่แดงยังเยิ้มตอนถึงมือ ข้าวหุงใหม่ทุกเช้า กุนเชียงทำเองไม่ใส่สี
+            ถ้าสั่งก่อนเจ็ดโมงครึ่ง เราส่งถึงออฟฟิศย่านสุขุมวิทก่อนเก้าโมง
+          </p>
+        </section>
+      )}
     </div>
   );
 }

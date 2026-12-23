@@ -225,3 +225,85 @@ a { cursor: pointer; }
 .s-aurora .btn.ghost { background: transparent; color: #f8fafc; box-shadow: inset 0 0 0 1px rgba(255,255,255,.3); }
 .s-aurora .tag { background: #34d399; color: #05060f; }
 .s-aurora .kicker { color: #6ee7b7; }
+
+/* =====================================================================================================
+   ?fix=0..8 — "ศัพท์ดีไซน์ 8 คำ": the fixed page is plain .s-fix; every term not fixed yet adds .bad-<term>,
+   and each .bad-<term> block breaks exactly one thing (so a step changes one thing only).
+   60-30-10 when fixed: cream page 60% · sand surfaces + brown ink 30% · jam red 10% (order buttons only).
+   ===================================================================================================== */
+.s-fix { --bg: #fffbf2; --ink: #1c1917; --muted: #57534e; --accent: #c8283f; --sand: #f3e3c3; --card: #fff; --line: #e7dcc6;
+  --btn: var(--accent); --btn-ink: #fff; min-height: 1000px; }
+.s-fix .hero { padding: 40px 0 44px; }
+.s-fix .hero-img { height: 360px; background: var(--sand); border-radius: 28px; }
+.s-fix .hero-img .egg:first-child { width: 210px !important; height: 180px !important; }
+.s-fix .hero-img .egg:last-child { width: 130px !important; height: 112px !important; }
+.s-fix .kicker { color: var(--muted); }
+.s-fix .btn { background: var(--btn); color: var(--btn-ink); border-radius: 999px; }
+.s-fix .btn.ghost { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); }
+.s-fix .btn.add { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); }
+.s-fix .card { border: 2px solid var(--line); }
+.s-fix .thumb { background: var(--sand); }
+.s-fix .tag { background: var(--sand); color: var(--ink); }
+.s-fix .story { margin-top: 36px; }
+.s-fix .story h2 { font: 700 30px var(--head); margin: 0 0 10px; }
+.s-fix .story p { font-size: 18px; line-height: 1.7; margin: 0; max-width: 65ch; color: var(--muted); }
+
+/* 1. contrast — light grey-beige text on cream (≈1.8:1) */
+.s-fix.bad-contrast { --ink: #c2b8a6; --muted: #cfc6b5; }
+.s-fix.bad-contrast .btn { color: #fff8ea; }
+
+/* 2. hierarchy — headline, intro, buttons and section title all the same size and weight */
+.s-fix.bad-hierarchy .hero h1, .s-fix.bad-hierarchy .story h2 { font: 500 20px/1.5 var(--body); margin-bottom: 8px; }
+.s-fix.bad-hierarchy .hero p, .s-fix.bad-hierarchy .kicker, .s-fix.bad-hierarchy .name, .s-fix.bad-hierarchy .price, .s-fix.bad-hierarchy .story p { font-size: 20px; font-weight: 500; }
+.s-fix.bad-hierarchy .logo { font: 500 20px var(--body); }
+.s-fix.bad-hierarchy .btn.big, .s-fix.bad-hierarchy .btn { font-size: 20px; font-weight: 500; padding: 10px 20px; }
+
+/* 3. whitespace — everything packed tight */
+.s-fix.bad-whitespace { padding: 0 14px 10px; }
+.s-fix.bad-whitespace .topnav { height: 52px; gap: 12px; }
+.s-fix.bad-whitespace .topnav nav { gap: 10px; }
+.s-fix.bad-whitespace .hero { padding: 4px 0; gap: 8px; }
+.s-fix.bad-whitespace .hero h1, .s-fix.bad-whitespace .kicker { margin-bottom: 2px; }
+.s-fix.bad-whitespace .hero p { margin-bottom: 4px; line-height: 1.25; }
+.s-fix.bad-whitespace .row { gap: 4px; }
+.s-fix.bad-whitespace .menu { gap: 6px; }
+.s-fix.bad-whitespace .card { padding: 4px; gap: 6px; border-radius: 6px; }
+.s-fix.bad-whitespace .story { margin-top: 6px; }
+.s-fix.bad-whitespace .story p { line-height: 1.25; }
+
+/* 4. proximity — each price floats in the gap, nearer the next dish than its own */
+.s-fix.bad-proximity .menu { gap: 120px; }
+.s-fix.bad-proximity .card { position: relative; }
+.s-fix.bad-proximity .price { position: absolute; right: -104px; top: 50%; transform: translateY(-50%); margin: 0; white-space: nowrap; }
+
+/* 5. alignment — left edges at three different places */
+.s-fix.bad-alignment .hero h1 { margin-left: 46px; }
+.s-fix.bad-alignment .hero p { margin-left: 18px; }
+.s-fix.bad-alignment .hero .row { margin-left: 70px; }
+.s-fix.bad-alignment .story h2 { margin-left: 30px; }
+.s-fix.bad-alignment .story p { margin-left: 8px; }
+
+/* 6. line length — the story paragraph runs the full width of the page */
+.s-fix.bad-line .story p { max-width: none; }
+
+/* 7. consistency — every button its own shape, colour and size */
+.s-fix.bad-consistency .topnav .btn { border-radius: 0; background: #2563eb; color: #fff; }
+.s-fix.bad-consistency .btn.big:not(.ghost) { border-radius: 999px; background: #16a34a; color: #fff; }
+.s-fix.bad-consistency .btn.ghost { border-radius: 6px; box-shadow: none; border: 2px dashed #9333ea; color: #9333ea; }
+.s-fix.bad-consistency .card:nth-child(1) .btn.add { border-radius: 0; background: #f97316; color: #fff; box-shadow: none; }
+.s-fix.bad-consistency .card:nth-child(2) .btn.add { border-radius: 50%; background: #0ea5e9; color: #fff; box-shadow: none; width: 38px; height: 38px; }
+.s-fix.bad-consistency .card:nth-child(3) .btn.add { border-radius: 12px; background: #e11d48; color: #fff; box-shadow: none; width: 54px; }
+/* once consistency is fixed but colour isn't: one button style, still in a palette colour */
+.s-fix.bad-color:not(.bad-consistency) { --btn: #2563eb; }
+
+/* 8. colour — six colours spread everywhere, no clear accent */
+.s-fix.bad-color .topnav { background: #a7f3d0; margin: 0 -72px; padding: 0 72px; }
+.s-fix.bad-color.bad-whitespace .topnav { margin: 0 -14px; padding: 0 14px; }
+.s-fix.bad-color .hero-img { background: #c4b5fd; }
+.s-fix.bad-color .card:nth-child(1) { background: #fecaca; }
+.s-fix.bad-color .card:nth-child(2) { background: #bfdbfe; }
+.s-fix.bad-color .card:nth-child(3) { background: #fde68a; }
+.s-fix.bad-color .thumb { background: #fdba74; }
+.s-fix.bad-color .tag { background: #a855f7; color: #fff; }
+.s-fix.bad-color .story { background: #fbcfe8; }
+.s-fix.bad-color .kicker { color: #0d9488; }

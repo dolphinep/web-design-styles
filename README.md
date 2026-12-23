@@ -149,3 +149,26 @@ Built with React 18 and Vite 5.
 ## License
 
 MIT
+
+---
+
+# Bonus: 8 design terms, one fix at a time (`?fix=0..8`)
+
+Companion to the next Short, "ศัพท์ดีไซน์ 8 คำ ไว้สั่ง AI". The same page starts broken in eight ways (`?fix=0`) and each step fixes exactly one term (`?fix=8` = all fixed). Each term that is not fixed yet adds a `bad-<term>` class to the page, so every term's damage is one small block at the end of [`src/style.css`](src/style.css).
+
+| Before (`?fix=0`) | After (`?fix=8`) |
+|---|---|
+| ![The page with low contrast, flat hierarchy, cramped spacing and too many colours](docs/screenshots/fix-0.png) | ![The same page, fixed](docs/screenshots/fix-8.png) |
+
+| Step | Term | What was broken | Prompt from the video (Thai) | Source |
+|---|---|---|---|---|
+| 1 | Contrast | Grey-beige text on cream, about 1.6:1 | ตัวหนังสือทุกจุด contrast กับพื้นอย่างน้อย 4.5:1 ตาม WCAG AA | [WCAG 2.2 SC 1.4.3](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html) |
+| 2 | Visual hierarchy | Headline, intro and buttons all the same size | จัด visual hierarchy: หัวข้อใหญ่สุด รองลงมาเล็กลงทีละขั้น ปุ่มหลักเด่นสุดอันเดียว | [NN/g](https://www.nngroup.com/articles/visual-hierarchy-ux-definition/) |
+| 3 | Whitespace | Everything packed 4px apart | เพิ่ม whitespace ใช้ระยะเป็นขั้น 8 / 16 / 24 / 32px ทั้งหน้า | [NN/g](https://www.nngroup.com/articles/form-design-white-space/) |
+| 4 | Proximity | Each price sits nearer the next dish than its own | จัดกลุ่มด้วย proximity: ของที่เกี่ยวกันชิดกัน ระหว่างกลุ่มห่างกว่า | [NN/g](https://www.nngroup.com/articles/gestalt-proximity/) |
+| 5 | Alignment | Left edges at three different places | จัด alignment ให้ทุกอย่างชิดซ้ายตามกริดเดียวกัน | |
+| 6 | Line length | The story paragraph runs the full page width | ย่อหน้าเนื้อหากว้างไม่เกิน 65ch (ประมาณ 50–75 ตัวอักษรต่อบรรทัด) | [Baymard](https://baymard.com/blog/line-length-readability) |
+| 7 | Consistency | Every button its own shape and colour | ปุ่มที่ทำหน้าที่เดียวกันใช้สไตล์เดียวกันทั้งเว็บ ทำเป็น component + design token | [NN/g](https://www.nngroup.com/articles/consistency-and-standards/) |
+| 8 | 60-30-10 | Six colours everywhere, no accent | ใช้สีแบบ 60-30-10: พื้นหลัก 60% สีรอง 30% สี accent 10% เฉพาะปุ่มหลัก | [NN/g](https://www.nngroup.com/articles/color-enhance-design/) |
+
+`node capture-fix.mjs <outDir>` captures every step at 2x (1440×1000) with the box of every `[data-ui]` element.
