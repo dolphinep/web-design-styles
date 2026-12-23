@@ -248,6 +248,13 @@ a { cursor: pointer; }
 .s-fix .story h2 { font: 700 30px var(--head); margin: 0 0 10px; }
 .s-fix .story p { font-size: 18px; line-height: 1.7; margin: 0; max-width: 65ch; color: var(--muted); }
 
+.s-fix .reviews { margin-top: 40px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.s-fix .review { margin: 0; padding: 22px; background: var(--card); border: 2px solid var(--line); border-radius: 16px; }
+.s-fix .review blockquote { margin: 0 0 10px; font-size: 18px; line-height: 1.6; color: var(--ink); }
+.s-fix .review figcaption { font-size: 15px; color: var(--muted); }
+.s-fix .foot { margin-top: 40px; padding-top: 24px; border-top: 2px solid var(--line); display: flex; gap: 32px; align-items: center; color: var(--muted); font-size: 16px; }
+.s-fix .foot .logo { color: var(--ink); font-size: 20px; margin-right: auto; }
+
 /* 1. contrast — light grey-beige text on cream (≈1.8:1) */
 .s-fix.bad-contrast { --ink: #c2b8a6; --muted: #cfc6b5; }
 .s-fix.bad-contrast .btn { color: #fff8ea; }
@@ -256,6 +263,7 @@ a { cursor: pointer; }
 .s-fix.bad-hierarchy .hero h1, .s-fix.bad-hierarchy .story h2 { font: 500 20px/1.5 var(--body); margin-bottom: 8px; }
 .s-fix.bad-hierarchy .hero p, .s-fix.bad-hierarchy .kicker, .s-fix.bad-hierarchy .name, .s-fix.bad-hierarchy .price, .s-fix.bad-hierarchy .story p { font-size: 20px; font-weight: 500; }
 .s-fix.bad-hierarchy .logo { font: 500 20px var(--body); }
+.s-fix.bad-hierarchy .review blockquote, .s-fix.bad-hierarchy .review figcaption, .s-fix.bad-hierarchy .foot { font-size: 20px; font-weight: 500; }
 .s-fix.bad-hierarchy .btn.big, .s-fix.bad-hierarchy .btn { font-size: 20px; font-weight: 500; padding: 10px 20px; }
 
 /* 3. whitespace — everything packed tight */
@@ -270,6 +278,10 @@ a { cursor: pointer; }
 .s-fix.bad-whitespace .card { padding: 4px; gap: 6px; border-radius: 6px; }
 .s-fix.bad-whitespace .story { margin-top: 6px; }
 .s-fix.bad-whitespace .story p { line-height: 1.25; }
+.s-fix.bad-whitespace .reviews { margin-top: 6px; gap: 6px; }
+.s-fix.bad-whitespace .review { padding: 6px; border-radius: 6px; }
+.s-fix.bad-whitespace .review blockquote { margin-bottom: 2px; line-height: 1.25; }
+.s-fix.bad-whitespace .foot { margin-top: 6px; padding-top: 4px; gap: 8px; }
 
 /* 4. proximity — each price floats in the gap, nearer the next dish than its own */
 .s-fix.bad-proximity .menu { gap: 120px; }
@@ -307,3 +319,6 @@ a { cursor: pointer; }
 .s-fix.bad-color .tag { background: #a855f7; color: #fff; }
 .s-fix.bad-color .story { background: #fbcfe8; }
 .s-fix.bad-color .kicker { color: #0d9488; }
+.s-fix.bad-color .review:nth-child(1) { background: #ddd6fe; }
+.s-fix.bad-color .review:nth-child(3) { background: #bbf7d0; }
+.s-fix.bad-color .foot { background: #fed7aa; }

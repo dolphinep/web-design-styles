@@ -154,6 +154,29 @@ export function App() {
           </p>
         </section>
       )}
+
+      {FIX !== null && (
+        <section data-ui="reviews" className="reviews">
+          {[
+            ["ไข่แดงเยิ้มจริง ขอบกรอบทุกครั้ง สั่งมาออฟฟิศทุกวันพุธ", "คุณมิน · ทองหล่อ"],
+            ["โจ๊กหมูไข่ลวกร้อนถึงมือ ส่งเร็วกว่าที่บอกอีก", "คุณต้น · อโศก"],
+            ["ขนมปังไข่กระทะอร่อยมาก ลูกชอบ ต้องสั่งเพิ่มทุกรอบ", "คุณแพร · พร้อมพงษ์"],
+          ].map(([q, who]) => (
+            <figure key={who} className="review">
+              <blockquote>“{q}”</blockquote>
+              <figcaption>{who}</figcaption>
+            </figure>
+          ))}
+        </section>
+      )}
+
+      {FIX !== null && (
+        <footer data-ui="footer" className="foot">
+          <div className="logo"><i />บ้านไข่ดาว</div>
+          <span>เปิดทุกวัน 06:00–11:00</span>
+          <span>ซอยสุขุมวิท 22 · โทร 02-000-0000</span>
+        </footer>
+      )}
     </div>
   );
 }
