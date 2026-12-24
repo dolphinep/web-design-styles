@@ -34,8 +34,43 @@ const S: Style = q && (STYLES as readonly string[]).includes(q) ? q : "flat";
  */
 export const TERMS = ["contrast", "hierarchy", "whitespace", "proximity", "alignment", "line", "consistency", "color"] as const;
 const fixParam = params.get("fix");
-const FIX = fixParam === null ? null : Math.max(0, Math.min(TERMS.length, Number(fixParam) || 0));
-const pageClass = FIX === null ? `s-${S}` : ["s-fix", ...TERMS.slice(FIX).map((t) => `bad-${t}`)].join(" ");
+/**
+ * ?type=<name> — the font-names companion ("10 ชื่อฟอนต์ ไว้สั่ง AI"): the fixed page (fix=8) with only the type changed.
+ * &v=<value> drives the adjustable ones (weight 100–900, lh line-height, ls letter-spacing in em) and `display&v=body`;
+ * &grid=1 outlines every character of the receipt prices (shows monospace = every character the same width).
+ */
+export const TYPES = ["serif", "sans", "display", "hand", "mono", "looped", "loopless", "weight", "lh", "ls", "pair"] as const;
+const typeParam = params.get("type");
+const TYPE = typeParam && (TYPES as readonly string[]).includes(typeParam) ? typeParam : null;
+const V = params.get("v");
+const GRID = params.get("grid") === "1";
+const FIX = TYPE ? 8 : fixParam === null ? null : Math.max(0, Math.min(TERMS.length, Number(fixParam) || 0));
+const pageClass =
+  FIX === null ? `s-${S}` : ["s-fix", ...TERMS.slice(FIX).map((t) => `bad-${t}`), ...(TYPE ? ["s-type", `t-${TYPE}`, V === "body" ? "t-body" : ""] : [])].filter(Boolean).join(" ");
+/** inline CSS variables for the adjustable types */
+const typeVars: Record<string, string> =
+  TYPE === "weight" ? { "--t-weight": String(Number(V ?? 700)) } : TYPE === "lh" ? { "--t-lh": String(Number(V ?? 1.6)) } : TYPE === "ls" ? { "--t-ls": `${Number(V ?? 0.1)}em` } : {};
+
+/** prices on a little receipt; with ?grid=1 every character gets its own outlined cell */
+function Cells({ text }: { text: string }) {
+  if (!GRID) return <>{text}</>;
+  return <>{[...text].map((c, i) => <span key={i} className="cell">{c}</span>)}</>;
+}
+function Receipt() {
+  const rows: [string, string][] = [["ข้าวไข่ดาวกุนเชียง ×2", "110.00"], ["ขนมปังไข่กระทะ", "65.00"], ["โจ๊กหมูไข่ลวก", "50.00"]];
+  return (
+    <div className="receipt" data-ui="receipt">
+      <div className="r-head">ออเดอร์ <span className="num"><Cells text="#1042" /></span></div>
+      {rows.map(([n, p], i) => (
+        <div className="r-row" key={n}>
+          <span>{n}</span>
+          <span className="num" data-ui={`r-price-${i + 1}`}><Cells text={p} /></span>
+        </div>
+      ))}
+      <div className="r-row r-total"><span>รวม</span><span className="num" data-ui="r-total"><Cells text="225.00" /></span></div>
+    </div>
+  );
+}
 
 const MENU = [
   { n: "ข้าวไข่ดาวกุนเชียง", p: 55, t: "ขายดี" },
@@ -83,7 +118,7 @@ function Deco() {
 
 export function App() {
   return (
-    <div className={`page ${pageClass}`} data-style={FIX === null ? S : `fix-${FIX}`}>
+    <div className={`page ${pageClass}`} data-style={TYPE ? `type-${TYPE}` : FIX === null ? S : `fix-${FIX}`} style={typeVars as React.CSSProperties}>
       <Deco />
       <header data-ui="header" className="topnav">
         <div className="logo">
@@ -102,7 +137,7 @@ export function App() {
 
       <section data-ui="hero" className="hero">
         <div data-ui="hero-text" className="hero-text">
-          <span className="kicker">{S === "swiss" ? "01 — อาหารเช้า" : "เปิด 6 โมงเช้า ทุกวัน"}</span>
+          <span className="kicker" data-ui="kicker">{TYPE ? "FRESH EGGS · SINCE 2016" : S === "swiss" ? "01 — อาหารเช้า" : "เปิด 6 โมงเช้า ทุกวัน"}</span>
           <h1 data-ui="headline">
             ไข่ดาวขอบกรอบ
             <br />
@@ -121,6 +156,7 @@ export function App() {
             <Egg size={250} />
             <Egg size={150} tilt={30} />
           </div>
+          {TYPE && <Receipt />}
         </div>
       </section>
 

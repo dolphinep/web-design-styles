@@ -172,3 +172,28 @@ Companion to the next Short, "ศัพท์ดีไซน์ 8 คำ ไว�
 | 8 | 60-30-10 | Six colours everywhere, no accent | ใช้สีแบบ 60-30-10: พื้นหลัก 60% สีรอง 30% สี accent 10% เฉพาะปุ่มหลัก | [NN/g](https://www.nngroup.com/articles/color-enhance-design/) |
 
 `node capture-fix.mjs <outDir>` captures every step at 2x (1440×1000) with the box of every `[data-ui]` element.
+
+---
+
+# Bonus 2: 10 font names (`?type=…`)
+
+Companion to "ตัวหนังสือแบบนี้เรียกว่าอะไร? 10 ชื่อฟอนต์ ไว้สั่ง AI". The fixed page (`?fix=8`) with only the type changed. Every font has Thai (Google Fonts), except JetBrains Mono, which is used only on numbers.
+
+| `?type=` | Name | Font on the page |
+|---|---|---|
+| `serif` | Serif | Noto Serif Thai |
+| `sans` | Sans-serif | IBM Plex Sans Thai |
+| `display` (`&v=body` sets the body in it too, to show why not) | Display | Chonburi |
+| `hand` | Handwriting | Mali |
+| `mono` (`&grid=1` outlines every character) | Monospace | JetBrains Mono on the receipt prices |
+| `looped` / `loopless` | Thai looped / loopless | Noto Sans Thai Looped / Noto Sans Thai |
+| `weight&v=100…900` | Font weight | Noto Sans Thai |
+| `lh&v=1.0…1.8` | Line height | story paragraph |
+| `ls&v=0…0.2` | Letter-spacing (em) | the all-caps kicker |
+| `pair` | Font pairing | Noto Serif Thai headings + IBM Plex Sans Thai Looped body |
+
+| Serif | Display |
+|---|---|
+| ![The page with Noto Serif Thai](docs/screenshots/type-serif.png) | ![The page with a Chonburi headline](docs/screenshots/type-display.png) |
+
+`node capture-type.mjs <outDir>` captures every page and every slider step at 2x (1440×1000).

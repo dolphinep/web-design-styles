@@ -322,3 +322,31 @@ a { cursor: pointer; }
 .s-fix.bad-color .review:nth-child(1) { background: #ddd6fe; }
 .s-fix.bad-color .review:nth-child(3) { background: #bbf7d0; }
 .s-fix.bad-color .foot { background: #fed7aa; }
+
+/* =====================================================================================================
+   ?type=<name> — "10 ชื่อฟอนต์": the fixed page (fix=8), only the type changes. Every font has Thai (Google Fonts),
+   except JetBrains Mono, used only on numbers and Latin.
+   ===================================================================================================== */
+.s-type .kicker { font-family: "IBM Plex Sans Thai", sans-serif; letter-spacing: var(--t-ls, 0.08em); font-weight: 600; }
+.s-type .hero-img { position: relative; }
+.s-type .receipt { position: absolute; right: 22px; bottom: 22px; width: 290px; background: #fff; border: 2px solid var(--line); border-radius: 14px; padding: 14px 16px; font-size: 15px; box-shadow: 0 8px 20px rgba(80, 50, 0, .10); }
+.s-type .r-head { font-weight: 700; margin-bottom: 6px; }
+.s-type .r-row { display: flex; justify-content: space-between; gap: 10px; padding: 3px 0; color: var(--muted); }
+.s-type .r-total { border-top: 1px dashed var(--line); margin-top: 4px; padding-top: 6px; color: var(--ink); font-weight: 700; }
+.s-type .num { font-variant-numeric: proportional-nums; font-family: "Mali", cursive; font-size: 17px; color: var(--ink); }
+.s-type .cell { display: inline-block; outline: 1.5px solid #c8283f; outline-offset: -1px; background: rgba(200, 40, 63, .06); }
+
+/* type categories: the whole page in one family (serif / sans / looped / loopless), or the headline only (display / hand) */
+.t-serif { --head: "Noto Serif Thai", serif; --body: "Noto Serif Thai", serif; }
+.t-sans { --head: "IBM Plex Sans Thai", sans-serif; --body: "IBM Plex Sans Thai", sans-serif; }
+.t-display .hero h1 { font-family: "Chonburi", serif; font-weight: 400; }
+.t-display.t-body .hero p, .t-display.t-body .story p { font-family: "Chonburi", serif; }
+.t-hand .hero h1, .t-hand .story h2 { font-family: "Mali", cursive; font-weight: 700; }
+.t-mono .num { font-family: "JetBrains Mono", monospace; font-size: 16px; }
+.t-looped { --head: "Noto Sans Thai Looped", sans-serif; --body: "Noto Sans Thai Looped", sans-serif; }
+.t-loopless { --head: "Noto Sans Thai", sans-serif; --body: "Noto Sans Thai", sans-serif; }
+/* adjustable values */
+.t-weight .hero h1 { font-family: "Noto Sans Thai", sans-serif; font-weight: var(--t-weight); }
+.t-lh .story p { line-height: var(--t-lh); }
+/* pairing: serif headlines, looped sans body */
+.t-pair { --head: "Noto Serif Thai", serif; --body: "IBM Plex Sans Thai Looped", sans-serif; }
